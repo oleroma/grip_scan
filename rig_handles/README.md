@@ -101,3 +101,14 @@ python rig_handles/render_palm_drag.py build/grip_rig_handles.blend build/palm_d
 `add_rig_handles.py` keeps the input's pose as the scan result (moving it onto the handles changes the
 grip by < 0.005 mm) and prints a report (mock-up volume, non-manifold edges).
 The input .blend holds the scanned hand: keep it and the output out of this public repo.
+
+## Moving the rig to a newer Grip.blend
+
+The rig is never edited into an old copy of Grip.blend: it is rebuilt on the new one from the saved solve.
+
+```
+PY=/path/to/python rig_handles/rebuild_on_grip.sh ../Grip/blender/Grip.blend solve_smooth.json build/gen/out/rig
+```
+
+Use a bpy that matches the Blender that saved Grip.blend (5.3 since 2026-12), so the file is not saved back in an older format.
+If an object the rig uses is renamed in Grip.blend, map the new name in `add_rig_handles.py` (see `OLD_NAMES`).

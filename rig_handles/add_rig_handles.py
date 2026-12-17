@@ -48,7 +48,9 @@ SEAT_FULL_MM, SEAT_ZERO_MM = 6.0, 20.0   # skin this close to a trigger follows 
 MOCK_PARTS = ["abxy cap up", "abxy cap down", "abxy cap left", "abxy cap right",
               "dpad cap up", "dpad cap down", "dpad cap left", "dpad cap right",
               "select cap top left", "select cap top right", "select cap down left", "select cap down right",
-              "home cap", "R2", "R4", "L2", "L4", "R1", "L1", "StickR", "StickL", "scrollwheel"]
+              "home cap", "R2", "R4", "L2", "L4", "R1", "L1", "StickR", "StickL", "scrollwheel (alpakka)"]
+# Older Grip.blend files (before 2026-12) name the scrollwheel object "scrollwheel".
+OLD_NAMES = {"scrollwheel (alpakka)": "scrollwheel"}
 PROTECTED = {"/home/claude/Grip/blender/Grip.blend", "/home/user/Grip/blender/Grip.blend"}
 EXTENSIONS_DIR = os.environ.get(  # the Grip repo checked out next to grip_scan, unless set
     "GRIP_EXTENSIONS", os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "Grip", "extensions"))
@@ -845,7 +847,7 @@ def mock_whole_group():
         oi = ng.nodes.new("GeometryNodeObjectInfo")
         oi.location = (-400, -120 * i)
         oi.transform_space = "RELATIVE"
-        oi.inputs["Object"].default_value = bpy.data.objects[name]
+        oi.inputs["Object"].default_value = bpy.data.objects.get(name) or bpy.data.objects[OLD_NAMES[name]]
         oi.label = name
         L.new(_sock(oi.outputs, "Geometry"), join.inputs[0])
     real = ng.nodes.new("GeometryNodeRealizeInstances")
